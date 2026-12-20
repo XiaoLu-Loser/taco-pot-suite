@@ -1,0 +1,13 @@
+{
+  "name": "taco-live-lottery",
+  "version": "1.0.0",
+  "description": "塔可直播开奖站 - 多人实时聊天 + Discord 验证 + 房主控场 + 双同步动画开奖",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/live.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

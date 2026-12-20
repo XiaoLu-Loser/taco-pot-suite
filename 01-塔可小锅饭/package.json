@@ -1,0 +1,69 @@
+{
+  "name": "gg-gateway-desktop",
+  "version": "1.0.0",
+  "description": "GG Gateway Windows 桌面版 - Google AI Studio 本地 OpenAI / Gemini API 网关",
+  "main": "dist/main/index.js",
+  "license": "AGPL-3.0",
+  "scripts": {
+    "dev:renderer": "vite",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:renderer": "vite build",
+    "build:lite": "esbuild src/lite/server.ts --bundle --platform=node --target=node20 --format=cjs --minify --outfile=app/lite/server.js",
+    "build": "npm run build:main && npm run build:renderer",
+    "build:taco": "npm run build:renderer && npm run build:lite",
+    "start": "npm run build && electron .",
+    "test": "vitest run",
+    "package:win": "npm run build && electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12",
+    "lucide-react": "^0.469.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.7"
+  },
+  "build": {
+    "appId": "com.gggateway.desktop",
+    "productName": "GG Gateway",
+    "asar": true,
+    "compression": "maximum",
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/main/**/*.js",
+      "dist/gateway/**/*.js",
+      "dist/shared/**/*.js",
+      "dist/renderer/**/*",
+      "package.json",
+      "!dist/**/*.map",
+      "!node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": "resources"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "resources/AppIcon.png"
+    }
+  }
+}

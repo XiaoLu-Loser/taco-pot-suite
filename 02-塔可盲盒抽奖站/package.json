@@ -1,0 +1,13 @@
+{
+  "name": "taco-lottery-station",
+  "version": "1.0.0",
+  "description": "塔可小锅饭双站点模型抽奖站（Discord 验证抽邀请码 + 独立站凭邀请码领 Key + 后台库存管理）",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/lottery.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
