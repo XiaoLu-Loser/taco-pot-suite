@@ -2,6 +2,8 @@
 
 # 🌮 塔可三件套 · Taco Suite
 
+本项目基于G佬gggateway源码开发，项目链接：https://github.com/GoldenglowMeow/GGGateway
+
 **多账号 AI Studio / WorkBuddy API 分饭网关 + 零依赖盲盒抽奖站 + 实时同步直播开奖厅**
 
 [![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
